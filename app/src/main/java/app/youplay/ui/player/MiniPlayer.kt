@@ -201,7 +201,7 @@ fun FloatingMiniPlayer(
                 )
             }
             val progress = if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else 0f
-            Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp)) {
+            Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(if (lifted) 5.dp else 3.dp)) {
                 val cy = size.height / 2
                 drawLine(Color.White.copy(0.25f), Offset(0f, cy), Offset(size.width, cy), size.height, StrokeCap.Butt)
                 drawLine(YouPlayRed, Offset(0f, cy), Offset(size.width * progress, cy), size.height, StrokeCap.Butt)
