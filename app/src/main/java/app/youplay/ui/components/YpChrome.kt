@@ -123,7 +123,7 @@ fun YpActionPill(
             icon, label, tint = if (active) YouPlayRed else Color.White,
             modifier = Modifier.size(18.dp).graphicsLayer { scaleX = pop.value; scaleY = pop.value },
         )
-        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        Text(label, color = if (active) YouPlayRed else Color.White, fontSize = 13.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
     }
 }
 
