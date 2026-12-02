@@ -252,7 +252,7 @@ fun WatchScreen(
                         Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                             // Title + short meta only; the full description lives in DescriptionSheet (tap to open).
                             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { showDesc = true }) {
-                                Text(s.title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
+                                Text(s.title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, lineHeight = 23.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Spacer(Modifier.height(4.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     val meta = listOfNotNull(extras.views, extras.published).joinToString(" · ")
@@ -277,7 +277,7 @@ fun WatchScreen(
                                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                                         )
                                         extras.subscriberText?.let {
-                                            Text(it, color = Color(0xFFAAAAAA), fontSize = 12.sp, maxLines = 1)
+                                            Text(it, color = Color(0xFFAAAAAA), fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                                         }
                                     }
                                 }
