@@ -363,6 +363,11 @@ fun WatchScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text("Comments", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                val cc = (state as? UiState.Success)?.data?.extras?.commentCountText
+                                if (!cc.isNullOrBlank()) {
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(cc, color = Color(0xFFAAAAAA), fontSize = 13.sp)
+                                }
                                 Spacer(Modifier.weight(1f))
                                 Text("View all", color = YouPlayRed, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             }
