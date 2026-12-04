@@ -39,6 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ThumbDown
@@ -362,6 +363,8 @@ fun WatchScreen(
                                     .padding(horizontal = 12.dp, vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
+                                Icon(Icons.Filled.Forum, contentDescription = null, tint = YouPlayRed, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
                                 Text("Comments", color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                 val cc = (state as? UiState.Success)?.data?.extras?.commentCountText
                                 if (!cc.isNullOrBlank()) {
@@ -370,6 +373,7 @@ fun WatchScreen(
                                 }
                                 Spacer(Modifier.weight(1f))
                                 Text("View all", color = YouPlayRed, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = YouPlayRed, modifier = Modifier.size(18.dp))
                             }
                             Spacer(Modifier.height(16.dp))
                             Text("Up next", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
