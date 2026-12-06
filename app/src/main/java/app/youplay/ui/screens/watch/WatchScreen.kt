@@ -378,7 +378,11 @@ fun WatchScreen(
                                 Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = YouPlayRed, modifier = Modifier.size(18.dp))
                             }
                             Spacer(Modifier.height(16.dp))
-                            Text("Up next", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.width(3.dp).height(16.dp).clip(RoundedCornerShape(2.dp)).background(YouPlayRed))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Up next", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
                     val relatedLong = extras.related.filter { !it.isShort }
