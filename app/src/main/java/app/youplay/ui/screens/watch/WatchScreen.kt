@@ -1,5 +1,6 @@
 package app.youplay.ui.screens.watch
 
+import app.youplay.ui.components.bounceClick
 import kotlinx.coroutines.launch
 import app.youplay.domain.UiState
 import androidx.compose.foundation.gestures.draggable
@@ -359,9 +360,9 @@ fun WatchScreen(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(14.dp))
-                                    .background(Color(0xFF1A1A1A))
+                                    .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF1F1416), Color(0xFF1A1A1A))))
                                     .border(0.5.dp, Color(0x33FFFFFF), RoundedCornerShape(14.dp))
-                                    .clickable { showComments = true }
+                                    .bounceClick(pressed = 0.97f) { showComments = true }
                                     .padding(horizontal = 12.dp, vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
